@@ -2,40 +2,70 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-primary: #0b1324;
+  --bg-card: rgba(17, 27, 49, 0.85);
+  --bg-elevated: #162444;
+  --border-color: rgba(56, 189, 248, 0.16);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent-color: #38bdf8;
+  --accent-hover: #0ea5e9;
+  --accent-text: #ffffff;
+  --accent-bg-subtle: rgba(56, 189, 248, 0.12);
+  --accent-border-subtle: rgba(56, 189, 248, 0.3);
+  --gradient-heading: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+  --glow-color: rgba(56, 189, 248, 0.18);
+  --selection-bg: #38bdf8;
+  --selection-text: #0b1324;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
   }
   
   body {
-    @apply bg-slate-950 text-slate-100 overflow-x-hidden;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    font-family: 'Inter', system-ui, sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--selection-text);
   }
 
   /* Custom scrollbar */
   ::-webkit-scrollbar {
-    width: 8px;
+    width: 7px;
   }
   ::-webkit-scrollbar-track {
-    background: #020617;
+    background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: #334155;
+    background: var(--border-color);
     border-radius: 4px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #475569;
+    background: var(--text-muted);
   }
 }
 
 .gradient-text {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400;
-}
-
-.glow-bg {
-  background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.15) 0%, rgba(15, 23, 42, 0) 70%);
+  background: var(--gradient-heading);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .card-hover {
-  @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/10 hover:border-indigo-500/40;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
-
+.card-hover:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-color);
+  box-shadow: 0 16px 25px -8px var(--glow-color);
+}

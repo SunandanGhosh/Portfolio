@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { Layers, Sparkles, ExternalLink, CheckCircle2, Bot, BookOpen, ChevronDown, ChevronUp } from 'lucide-react';
-import { Github } from './Icons';
+import { Layers, Bot, BookOpen, ChevronDown, ChevronUp } from 'lucide-react';
 import { projects } from '../data/portfolioData';
 
 export default function Projects() {
@@ -18,20 +17,19 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" className="py-24 relative border-t border-slate-800/80">
+    <section id="projects" className="py-24 relative border-t border-theme-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-mono font-medium">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>PORTFOLIO SHOWCASE</span>
+        <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-theme-accent-subtle border border-theme-accent-border text-theme-accent text-xs font-mono">
+            <span>PROJECTS</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            Featured <span className="gradient-text">Projects & Systems</span>
+            Featured <span className="gradient-text">Work & Systems</span>
           </h2>
-          <p className="text-slate-400 text-base sm:text-lg">
-            Production-grade platforms and AI applications built with modern architectural standards.
+          <p className="text-theme-secondary text-base sm:text-lg">
+            Production-grade web platforms and full-stack applications.
           </p>
 
           {/* Filter Tabs */}
@@ -40,10 +38,10 @@ export default function Projects() {
               <button
                 key={cat}
                 onClick={() => setFilter(cat)}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer ${
                   filter === cat
-                    ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30'
-                    : 'bg-slate-900/80 text-slate-400 hover:text-white border border-slate-800 hover:border-slate-700'
+                    ? 'bg-theme-accent text-theme-accent-text font-semibold shadow-sm'
+                    : 'bg-theme-card text-theme-secondary border border-theme-border hover:text-theme-text hover:border-theme-accent'
                 }`}
               >
                 {cat}
@@ -53,34 +51,24 @@ export default function Projects() {
         </div>
 
         {/* Project Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {filteredProjects.map((project) => {
             const isExpanded = expandedId === project.id;
             return (
               <div
                 key={project.id}
-                className="flex flex-col justify-between rounded-2xl bg-slate-900/60 border border-slate-800/90 overflow-hidden shadow-xl card-hover"
+                className="flex flex-col justify-between rounded-xl bg-theme-card border border-theme-border overflow-hidden shadow-sm card-hover"
               >
                 {/* Project Header Banner */}
-                <div className={`p-6 bg-gradient-to-r ${project.gradient} relative overflow-hidden`}>
-                  <div className="absolute top-0 right-0 p-4 opacity-15">
-                    {project.category.includes('AI') ? (
-                      <Bot className="w-24 h-24" />
-                    ) : project.category.includes('EdTech') ? (
-                      <BookOpen className="w-24 h-24" />
-                    ) : (
-                      <Layers className="w-24 h-24" />
-                    )}
-                  </div>
-                  
+                <div className="p-6 bg-theme-elevated/50 border-b border-theme-border relative overflow-hidden">
                   <div className="relative z-10 space-y-2">
-                    <div className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-black/40 text-white backdrop-blur-sm border border-white/20">
+                    <div className="inline-block px-2.5 py-0.5 rounded text-[10px] font-mono uppercase bg-theme-accent-subtle text-theme-accent border border-theme-accent-border">
                       {project.category}
                     </div>
-                    <h3 className="text-xl font-bold text-white tracking-tight leading-snug">
+                    <h3 className="text-lg font-bold text-theme-text tracking-tight leading-snug">
                       {project.title}
                     </h3>
-                    <div className="text-xs text-white/80 font-mono">
+                    <div className="text-xs text-theme-muted font-mono">
                       {project.company} • {project.period}
                     </div>
                   </div>
@@ -89,19 +77,19 @@ export default function Projects() {
                 {/* Body Content */}
                 <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
                   <div>
-                    <p className="text-slate-300 text-sm leading-relaxed mb-4">
+                    <p className="text-theme-secondary text-sm leading-relaxed mb-4">
                       {project.description}
                     </p>
 
                     {/* Bullet Points */}
                     <div className="space-y-2.5">
-                      <div className="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">
-                        System Highlights:
+                      <div className="text-xs font-mono uppercase tracking-wider text-theme-muted font-semibold">
+                        Highlights:
                       </div>
                       <ul className="space-y-2">
                         {project.points.slice(0, isExpanded ? project.points.length : 2).map((point, pIdx) => (
-                          <li key={pIdx} className="text-xs text-slate-300 leading-relaxed flex items-start gap-2">
-                            <span className="text-indigo-400 mt-0.5 font-bold">•</span>
+                          <li key={pIdx} className="text-xs text-theme-secondary leading-relaxed flex items-start gap-2">
+                            <span className="text-theme-accent font-bold">•</span>
                             <span>{point}</span>
                           </li>
                         ))}
@@ -110,12 +98,12 @@ export default function Projects() {
                       {project.points.length > 2 && (
                         <button
                           onClick={() => toggleExpand(project.id)}
-                          className="inline-flex items-center gap-1 text-xs text-indigo-400 hover:text-indigo-300 font-medium pt-1"
+                          className="inline-flex items-center gap-1 text-xs text-theme-accent hover:underline font-mono pt-1 transition-colors cursor-pointer"
                         >
                           {isExpanded ? (
                             <>Show Less <ChevronUp className="w-3.5 h-3.5" /></>
                           ) : (
-                            <>View More Details ({project.points.length - 2} more) <ChevronDown className="w-3.5 h-3.5" /></>
+                            <>More Details ({project.points.length - 2} more) <ChevronDown className="w-3.5 h-3.5" /></>
                           )}
                         </button>
                       )}
@@ -123,12 +111,12 @@ export default function Projects() {
                   </div>
 
                   {/* Tech Stack Chips */}
-                  <div className="pt-4 border-t border-slate-800/80 mt-4">
+                  <div className="pt-4 border-t border-theme-border mt-4">
                     <div className="flex flex-wrap gap-1.5">
                       {project.tech.map((t, idx) => (
                         <span
                           key={idx}
-                          className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950/70 text-indigo-300 border border-slate-800"
+                          className="px-2 py-0.5 rounded text-[11px] font-mono bg-theme-elevated text-theme-secondary border border-theme-border"
                         >
                           {t}
                         </span>
@@ -146,4 +134,3 @@ export default function Projects() {
     </section>
   );
 }
-
