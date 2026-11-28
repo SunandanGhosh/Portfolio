@@ -108,7 +108,7 @@ export const projects = [
       "Moderated Communities: Designed topic-based communities with role-based admin permissions, review workflows before publishing, and an interactive lexicon feature."
     ],
     tech: ["MongoDB", "Express.js", "Angular", "Node.js", "SCSS", "REST APIs"],
-    gradient: "from-blue-600 to-indigo-600"
+    gradient: "from-zinc-800 to-zinc-950"
   },
   {
     id: "agentic-article",
@@ -122,12 +122,12 @@ export const projects = [
     points: [
       "Multi-Domain SME Synthesis: Engineered prompt pipeline combining diverse domain contexts into coherent, accurate technical articles.",
       "Dynamic Editor Persona: Designed an Editor style controller with default aesthetic fallbacks for effortless tone customisation.",
-      "AI Title Generation Engine: Automated contextual headline suggestions for every generated draft.",
+      "Contextual Title Generation: Automated smart headline suggestions for every article draft.",
       "Full Management Console: Built complete CRUD with active/deactivate toggle states for SME profiles and editorial presets.",
       "Full Stack Integration: Bridged React frontend with Node/Python micro-services orchestrating OpenAI ChatGPT API calls."
     ],
     tech: ["React.js", "Node.js", "ChatGPT API", "MongoDB", "Python", "REST APIs"],
-    gradient: "from-purple-600 to-pink-600"
+    gradient: "from-zinc-900 to-black"
   },
   {
     id: "yelow-pages",
@@ -144,7 +144,7 @@ export const projects = [
       "Secure Data Architecture: Designed relational MongoDB schemas for user profiles, inventory tracking, and transaction history."
     ],
     tech: ["MongoDB", "Express.js", "React.js", "Node.js", "Tailwind CSS"],
-    gradient: "from-amber-600 to-orange-600"
+    gradient: "from-neutral-800 to-neutral-950"
   }
 ];
 

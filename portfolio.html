@@ -43,13 +43,13 @@
 
   <style>
     body {
-      background-color: #020617;
-      color: #f8fafc;
+      background-color: #000000;
+      color: #f4f4f5;
       overflow-x: hidden;
       font-family: 'Inter', system-ui, sans-serif;
     }
     .gradient-text {
-      background: linear-gradient(135deg, #818cf8 0%, #c084fc 50%, #f472b6 100%);
+      background: linear-gradient(135deg, #ffffff 0%, #e4e4e7 50%, #a1a1aa 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -57,22 +57,22 @@
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .card-hover:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.12), 0 8px 10px -6px rgba(99, 102, 241, 0.08);
-      border-color: rgba(99, 102, 241, 0.4);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 20px -5px rgba(0, 0, 0, 0.5);
+      border-color: rgba(161, 161, 170, 0.4);
     }
     ::-webkit-scrollbar {
-      width: 8px;
+      width: 7px;
     }
     ::-webkit-scrollbar-track {
-      background: #020617;
+      background: #000000;
     }
     ::-webkit-scrollbar-thumb {
-      background: #334155;
+      background: #27272a;
       border-radius: 4px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #475569;
+      background: #3f3f46;
     }
   </style>
 </head>
@@ -109,7 +109,7 @@
       ArrowUp: () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 10l7-7m0 0l7 7m-7-7v18" /></svg>,
     };
 
-    // Data extracted directly from CV
+    // Portfolio Profile Data
     const portfolioData = {
       name: "Sunandan Ghosh",
       title: "Full Stack Developer (MEAN / MERN)",
@@ -196,7 +196,7 @@
           points: [
             "ChatGPT Integration: Full-stack pipeline connecting React UI to backend logic communicating with the ChatGPT API.",
             "Writing Style Controller: Developed an Editor system controlling article tone and styling with smart default fallbacks.",
-            "Automated Title Generation: Built automated system suggesting AI-generated titles for every draft.",
+            "Automated Title Generation: Built automated system suggesting contextual titles for every draft.",
             "Profile Management: Built complete CRUD and active/deactivate management for SME domains and Editor entries."
           ],
           tech: ["Node.js", "React.js", "ChatGPT API", "MongoDB", "Python"]
@@ -377,13 +377,13 @@
                     <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.15]">
                       Hi, I'm <span className="gradient-text">{portfolioData.name}</span>
                       <br />
-                      <span className="text-slate-200 text-2xl sm:text-4xl font-bold">
-                        Full Stack & Backend Developer
+                      <span className="text-zinc-200 text-2xl sm:text-4xl font-bold">
+                        Web & Full Stack Developer
                       </span>
                     </h1>
 
-                    <p className="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                      Specializing in building robust production applications with <strong className="text-indigo-400">MEAN & MERN stacks</strong>, integrating intelligent <strong className="text-purple-400">ChatGPT AI capabilities</strong>, and architecting scalable REST APIs.
+                    <p className="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                      Passionate <strong className="text-white">Web & Full Stack Developer</strong> with 1.5 years of experience building modern web applications, scalable REST APIs, and production platforms across <strong className="text-white">Angular, React, Node.js & MongoDB</strong>.
                     </p>
 
                     <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs font-mono text-slate-400">

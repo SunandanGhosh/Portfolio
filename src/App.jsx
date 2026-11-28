@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
+import Introduction from './components/Introduction';
 import About from './components/About';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
@@ -14,13 +14,13 @@ export default function App() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 relative selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen bg-theme-bg text-theme-text">
       {/* Top Navbar */}
       <Navbar onOpenResume={() => setIsResumeOpen(true)} />
 
       {/* Main Content Sections */}
       <main>
-        <Hero onOpenResume={() => setIsResumeOpen(true)} />
+        <Introduction onOpenResume={() => setIsResumeOpen(true)} />
         <About />
         <Experience />
         <Projects />
@@ -40,4 +40,3 @@ export default function App() {
     </div>
   );
 }
-

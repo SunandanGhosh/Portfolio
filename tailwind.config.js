@@ -8,20 +8,26 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: {
-          50: '#eef2ff',
-          100: '#e0e7ff',
-          400: '#818cf8',
-          500: '#6366f1',
-          600: '#4f46e5',
-          700: '#4338ca',
+        theme: {
+          bg: 'var(--bg-primary)',
+          card: 'var(--bg-card)',
+          elevated: 'var(--bg-elevated)',
+          border: 'var(--border-color)',
+          text: 'var(--text-primary)',
+          secondary: 'var(--text-secondary)',
+          muted: 'var(--text-muted)',
+          accent: 'var(--accent-color)',
+          'accent-hover': 'var(--accent-hover)',
+          'accent-text': 'var(--accent-text)',
+          'accent-subtle': 'var(--accent-bg-subtle)',
+          'accent-border': 'var(--accent-border-subtle)',
         }
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
       }
     },
   },
   plugins: [],
 }
-
