@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Printer, Download, Mail, Phone, MapPin } from 'lucide-react';
+import { X, Printer, Download, Mail, Phone, MapPin, ExternalLink } from 'lucide-react';
 import { personalInfo, experience, projects, education } from '../data/portfolioData';
 
 export default function ResumeModal({ isOpen, onClose }) {
@@ -131,8 +131,19 @@ export default function ResumeModal({ isOpen, onClose }) {
             {projects.map((proj) => (
               <div key={proj.id} className="space-y-1.5">
                 <div className="flex justify-between items-baseline flex-wrap">
-                  <h3 className="text-sm font-bold text-theme-text">
-                    {proj.title}
+                  <h3 className="text-sm font-bold text-theme-text flex items-center gap-2">
+                    <span>{proj.title}</span>
+                    {proj.liveUrl && (
+                      <a
+                        href={proj.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[11px] font-mono font-normal text-theme-accent hover:underline print:hidden"
+                      >
+                        <span>Link</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
                   </h3>
                   <span className="text-xs text-theme-muted font-mono">{proj.company} | {proj.period}</span>
                 </div>

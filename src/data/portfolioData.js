@@ -99,6 +99,7 @@ export const projects = [
     period: "05/2025 – Present",
     company: "Selegic India Private Limited",
     category: "Enterprise / EdTech",
+    liveUrl: "https://app.encye.com",
     featured: true,
     description: "A full-stack MEAN platform unifying structured learning, content publishing, and professional networking into a single collaborative ecosystem for organizations and professionals.",
     points: [
@@ -117,6 +118,7 @@ export const projects = [
     period: "12/2025 – 07/2026",
     company: "Selegic India Private Limited",
     category: "AI & Full Stack",
+    liveUrl: "https://agentic-article.selegic.com/",
     featured: true,
     description: "An AI-powered publishing platform generating authoritative domain-specific articles using the ChatGPT API by blending multiple Subject Matter Expert (SME) personas.",
     points: [
@@ -136,6 +138,7 @@ export const projects = [
     period: "12/2023 – 02/2024",
     company: "Independent Project",
     category: "MERN Stack",
+    liveUrl: "https://yelow-pages.netlify.app/",
     featured: true,
     description: "A community-focused MERN stack web application enabling people to donate gently used books and request necessary educational materials freely.",
     points: [
