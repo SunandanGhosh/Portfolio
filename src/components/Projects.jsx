@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { Layers, Bot, BookOpen, ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronDown, ChevronUp, ExternalLink } from 'lucide-react';
 import { projects } from '../data/portfolioData';
 
 export default function Projects() {
   const [filter, setFilter] = useState('All');
   const [expandedId, setExpandedId] = useState(null);
 
-  const categories = ['All', 'Enterprise / EdTech', 'AI & Full Stack', 'MERN Stack'];
+  const categories = ['All', 'Enterprise', 'AI & Full Stack', 'MERN Stack'];
 
   const filteredProjects = filter === 'All' 
     ? projects 
@@ -62,8 +62,22 @@ export default function Projects() {
                 {/* Project Header Banner */}
                 <div className="p-6 bg-theme-elevated/50 border-b border-theme-border relative overflow-hidden">
                   <div className="relative z-10 space-y-2">
-                    <div className="inline-block px-2.5 py-0.5 rounded text-[10px] font-mono uppercase bg-theme-accent-subtle text-theme-accent border border-theme-accent-border">
-                      {project.category}
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="inline-block px-2.5 py-0.5 rounded text-[10px] font-mono uppercase bg-theme-accent-subtle text-theme-accent border border-theme-accent-border">
+                        {project.category}
+                      </div>
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono font-medium text-theme-text bg-theme-card border border-theme-border hover:border-theme-accent hover:text-theme-accent transition-colors"
+                          title={`Open ${project.title}`}
+                        >
+                          <span>Link</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
                     </div>
                     <h3 className="text-lg font-bold text-theme-text tracking-tight leading-snug">
                       {project.title}
